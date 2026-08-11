@@ -12,9 +12,10 @@ SecureScanner is an early-stage, privacy-conscious, local-first iPhone document 
 - Vision and NaturalLanguage for first-page title recognition
 - LocalAuthentication for the locked-document UI gate
 - Photos and PDFKit for user-initiated exports
+- XCTest for simulator-safe model and pure-logic tests
 - No third-party Swift package dependencies; shared UI primitives are app-local
 
-The deployment target is iOS 26.0. The repository contains one iPhone application target named `SecureScanner` and currently has no test target.
+The deployment target is iOS 26.0. The repository contains one iPhone application target named `SecureScanner` and one XCTest target named `SecureScannerTests`.
 
 ## Important paths
 
@@ -26,8 +27,10 @@ The deployment target is iOS 26.0. The repository contains one iPhone applicatio
 - `SecureScanner/Services/Services+ImageAI.swift`: local title recognition
 - `SecureScanner/Helper/` and `SecureScanner/View/Toast/`: reusable UI helpers
 - `SecureScanner/InfoPlist.xcstrings` and `SecureScanner/Localizable.xcstrings`: permission and UI localization
+- `SecureScannerTests/`: synthetic SwiftData model tests and simulator-safe pure-logic tests
+- `SecureScanner.xcodeproj/xcshareddata/xcschemes/SecureScanner.xcscheme`: shared build and test scheme
 - `SecureScanner.xcodeproj/project.pbxproj`: target, permission, signing, platform, and dependency settings
-- `.github/workflows/build.yml`: metadata validation, repository-hygiene checks, package resolution, and the signing-free simulator build
+- `.github/workflows/build.yml`: metadata validation, repository-hygiene checks, package resolution, signing-free simulator build, and XCTest execution
 
 ## Build
 
@@ -47,7 +50,19 @@ Device runs require a camera-capable iPhone and the developer's own signing team
 
 ## Tests
 
-No app test target exists yet. Always run the simulator build before completion. If a change adds a test target, document its scheme and run the full test command before claiming success.
+Tests must use synthetic data and remain independent of Camera, Photos, LocalAuthentication, network access, and real devices. Run the full XCTest suite on an available iPhone Simulator:
+
+```bash
+xcodebuild \
+  -project SecureScanner.xcodeproj \
+  -scheme SecureScanner \
+  -configuration Debug \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  CODE_SIGNING_ALLOWED=NO \
+  test
+```
+
+If that simulator name is unavailable, select another iPhone listed by `xcrun simctl list devices available`. Always run both the generic simulator build and the full test command before completion.
 
 ## Coding conventions
 

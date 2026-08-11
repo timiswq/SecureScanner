@@ -22,25 +22,24 @@ actor ImageAI{
         recognizer.automaticallyDetectsLanguage = true
         recognizer.recognitionLevel = .accurate
         let res = try await recognizer.perform(on: imageData)
-        var pHeight: CGFloat = 0
-        var pArea: CGFloat = 0
-        
-        for obs in res{
-            if let top1 = obs.topCandidates(1).first {
-                let str = top1.string
-                ///计算区域面积，以面积最大的区域作为文件标题
-                let height = obs.boundingBox.height
-                let area = obs.boundingBox.width * height
-                if top1.confidence > 0.2,
-                    ///高度超过原高度的1.2倍 ,且面积比原来的要大，则认为是重要的文字
-                   (height / pHeight) > 1.5, area > pArea{
-                    
-                    content = strippingNonContentCharacters(str: str)
-                    pArea  = area
-                    pHeight = height
-                }
+
+        let candidates = res.compactMap { observation -> OCRTitleCandidate? in
+            guard let topCandidate = observation.topCandidates(1).first else {
+                return nil
             }
+
+            return OCRTitleCandidate(
+                text: topCandidate.string,
+                confidence: topCandidate.confidence,
+                width: observation.boundingBox.width,
+                height: observation.boundingBox.height
+            )
         }
+        let preferredText = OCRTitleSelector.preferredText(in: candidates)
+        if !preferredText.isEmpty {
+            content = strippingNonContentCharacters(str: preferredText)
+        }
+
         return content
     }
     /// 去除所有非内容字符（保留字母、数字、中日韩文字及常用符号）

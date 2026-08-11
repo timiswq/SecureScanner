@@ -237,7 +237,7 @@ struct DocumentDetial: View {
             }
             
             var pdfUrl = FileManager.default.temporaryDirectory
-            let fileName = "\(document.name).pdf".replacingOccurrences(of: "/", with: "_")
+            let fileName = DocumentFileName.pdf(for: document.name)
             pdfUrl.append(path: fileName)
             
             if pdfDoc.write(to: pdfUrl){

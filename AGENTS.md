@@ -27,11 +27,11 @@ The deployment target is iOS 26.0. The repository contains one iPhone applicatio
 - `SecureScanner/Helper/` and `SecureScanner/View/Toast/`: reusable UI helpers
 - `SecureScanner/InfoPlist.xcstrings` and `SecureScanner/Localizable.xcstrings`: permission and UI localization
 - `SecureScanner.xcodeproj/project.pbxproj`: target, permission, signing, platform, and dependency settings
-- `.github/workflows/build.yml`: signing-free simulator build validation
+- `.github/workflows/build.yml`: project-file and repository-hygiene validation; full public CI builds are blocked by authenticated package dependencies
 
 ## Build
 
-Use Xcode 26 or later. Resolve packages, then run:
+Use Xcode 26 or later. Authenticated GitHub access to the current `timiswq/MK*` package repositories is required. Resolve packages, then run:
 
 ```bash
 xcodebuild \

@@ -1,4 +1,4 @@
-name: Build
+name: Validate
 
 on:
   push:
@@ -9,21 +9,26 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    name: iOS Simulator build
+  validate:
+    name: Project file validation
     runs-on: macos-26
-    timeout-minutes: 20
+    timeout-minutes: 10
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Build SecureScanner
-        run: >-
-          xcodebuild
-          -project SecureScanner.xcodeproj
-          -scheme SecureScanner
-          -configuration Debug
-          -destination 'generic/platform=iOS Simulator'
-          CODE_SIGNING_ALLOWED=NO
-          build
+      - name: Validate Xcode project and metadata
+        run: |
+          plutil -lint SecureScanner/Info.plist
+          plutil -lint SecureScanner.xcodeproj/project.pbxproj
+          jq empty SecureScanner/InfoPlist.xcstrings
+          jq empty SecureScanner/Localizable.xcstrings
+          jq empty SecureScanner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+      - name: Reject tracked local artifacts
+        run: |
+          if git ls-files | grep -Eq '(^|/)(xcuserdata|DerivedData|build)(/|$)|(^|/)\.DS_Store$'; then
+            echo "Tracked local Xcode or build artifact detected."
+            exit 1
+          fi

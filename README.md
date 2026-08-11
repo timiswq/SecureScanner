@@ -56,14 +56,14 @@ The main data flow is:
 
 ## Project status
 
-SecureScanner is an early-stage project intended for continued development and open-source collaboration. It has a working application target and automated build validation, but it currently has no unit or UI test target, formal threat model, independent security audit, or application-level encryption. Treat it as a reference implementation, not as a guarantee of secure storage.
+SecureScanner is an early-stage project intended for continued development and open-source collaboration. It has a working application target and automated repository validation, but it currently has no unit or UI test target, formal threat model, independent security audit, or application-level encryption. Treat it as a reference implementation, not as a guarantee of secure storage.
 
 ## Requirements
 
 - Xcode 26 or later. The project was created with Xcode 26.0.1 and is validated with Xcode 26.6.
 - iOS 26.0 or later.
 - An iPhone for the document-camera workflow. The project builds for the iOS Simulator, but scanning requires camera-capable hardware.
-- Network access while resolving Swift Package Manager dependencies.
+- Network access and authenticated GitHub access to the current `timiswq/MK*` Swift packages while resolving dependencies.
 
 ## Getting started
 
@@ -74,7 +74,7 @@ SecureScanner is an early-stage project intended for continued development and o
    cd SecureScanner
    ```
 
-2. Open `SecureScanner.xcodeproj` in Xcode and allow Swift Package Manager to resolve dependencies.
+2. Confirm that your GitHub credentials can read the current `timiswq/MK*` package repositories, then open `SecureScanner.xcodeproj` in Xcode and allow Swift Package Manager to resolve dependencies.
 3. Select the `SecureScanner` scheme and an iPhone destination.
 4. Choose your own development team if device signing is required, then build and run.
 
@@ -90,6 +90,8 @@ xcodebuild \
   build
 ```
 
+The current package graph cannot be resolved by an anonymous public GitHub Actions runner. CI therefore validates committed project metadata and repository hygiene, while contributors with dependency access must run the simulator build above. Making the dependency graph publicly reproducible is tracked in [ROADMAP.md](ROADMAP.md) and [docs/ISSUE_BACKLOG.md](docs/ISSUE_BACKLOG.md).
+
 There is no test target yet. Contributions that add testable boundaries and coverage are welcome.
 
 ## Privacy permissions
@@ -104,7 +106,7 @@ SecureScanner does not request location access.
 
 ## Dependencies
 
-The Xcode project directly declares `MKCommonUI`. Its resolved graph currently includes `MKServiceKit`, `MKCoreTypes`, `MKDataKit`, `MKAPIClientKit`, and `KeychainAccess`. Several internal packages are branch-based rather than release-based. Review `Package.resolved` and the dependency source before distributing a build.
+The Xcode project directly declares `MKCommonUI`. Its resolved graph currently includes `MKServiceKit`, `MKCoreTypes`, `MKDataKit`, `MKAPIClientKit`, and `KeychainAccess`. The `timiswq/MK*` repositories currently require authenticated access, so an anonymous clean clone cannot reproduce the build. Several internal packages are also branch-based rather than release-based. Review `Package.resolved` and the dependency source before distributing a build.
 
 ## Contributing
 

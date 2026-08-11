@@ -54,7 +54,7 @@ Image and PDF sharing is user initiated. Multi-page PDFs are written to the app'
 
 ### Network and third-party dependencies
 
-SecureScanner's application source does not invoke an external API. Its direct `MKCommonUI` dependency currently brings `MKServiceKit`, `MKCoreTypes`, `MKDataKit`, `MKAPIClientKit`, and `KeychainAccess` into the resolved graph. `MKAPIClientKit` contains network-capable code even though the app does not call it. This prevents a categorical claim that the built application cannot network and makes dependency minimization a security priority.
+SecureScanner's application source does not invoke an external API. Its direct `MKCommonUI` dependency currently brings `MKServiceKit`, `MKCoreTypes`, `MKDataKit`, `MKAPIClientKit`, and `KeychainAccess` into the resolved graph. `MKAPIClientKit` contains network-capable code even though the app does not call it. The `timiswq/MK*` repositories also currently require authenticated access, so public CI cannot independently resolve and inspect the full graph. These constraints prevent a categorical claim that the built application cannot network and make dependency minimization and public build reproducibility security priorities.
 
 Review `Package.resolved` in every dependency-changing pull request. Prefer versioned, minimal dependencies; inspect new code for secrets, remote endpoints, telemetry, transitive packages, and privacy manifests. Dependabot or equivalent automated review may be added later, but automation is not a substitute for human review.
 

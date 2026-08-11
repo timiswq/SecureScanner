@@ -8,7 +8,7 @@ This roadmap describes intended work, not shipped features or commitments. Prior
 - Separate OCR, persistence, export, and authentication behavior behind testable boundaries.
 - Reduce view-level responsibilities without changing the core scanning flow.
 - Document model migration and error-handling policies.
-- Keep the macOS 26 / Xcode 26 simulator build workflow reliable.
+- Make the Swift package graph anonymously reproducible, then enable a full macOS 26 / Xcode 26 simulator build in public CI; maintain project-file validation until that work is complete.
 - Replace branch-based package requirements with reviewed versioned releases where practical.
 
 ## Privacy and security

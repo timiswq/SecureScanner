@@ -54,18 +54,18 @@ Document actual store locations and protection classes, test lifecycle behavior,
 
 **Problem**
 
-The app needs a small part of `MKCommonUI`, but the resolved graph includes service, data, keychain, and network-client packages, and several requirements follow `main` branches.
+The app needs a small part of `MKCommonUI`, but the resolved graph includes service, data, keychain, and network-client packages, several requirements follow `main` branches, and the `timiswq/MK*` repositories currently require authenticated access. An anonymous public CI runner therefore cannot reproduce the build.
 
 **Proposed work**
 
-Identify symbols actually used by SecureScanner, remove unnecessary transitive dependencies or replace them with focused local code, and adopt reviewed version tags where possible.
+Identify symbols actually used by SecureScanner, remove unnecessary transitive dependencies or replace them with focused local code, publish the remaining required packages for anonymous read access, and adopt reviewed version tags where possible.
 
 **Acceptance criteria**
 
 - The before-and-after target dependency graph is recorded.
 - Unused network-capable code is removed from the app build when feasible.
 - Every remaining dependency has a documented purpose and reproducible pin.
-- The simulator build remains green.
+- A clean anonymous clone can resolve packages and complete the signing-free simulator build in public CI.
 
 ## 5. Define secure temporary PDF export cleanup
 

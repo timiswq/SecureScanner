@@ -19,9 +19,6 @@ struct DocumentDetial: View {
     var document: Document
     
     @State private var isLoading: Bool = false
-    @State private var showFileMover: Bool = false
-    @State private var fileURL: URL?
-    
     @State private var isLockAvailable: Bool?
     @State private var isUnlocked: Bool = false
     
@@ -223,45 +220,89 @@ struct DocumentDetial: View {
         {
             return
         }
+
+        let pageData = pages.map(\.pageData)
+        let documentName = document.name
         
         isLoading = true
-        Task.detached(priority: .high) {[document] in
-            try await Task.sleep(for: .seconds(0.2))
+        Task.detached(priority: .high) {
+            try? await Task.sleep(for: .seconds(0.2))
             
             let pdfDoc = PDFDocument()
-            for index in pages.indices{
-                if let pageImage = UIImage(data: pages[index].pageData),
+            for index in pageData.indices{
+                if let pageImage = UIImage(data: pageData[index]),
                    let pdfPage = PDFPage(image: pageImage){
                     pdfDoc.insert(pdfPage, at: index)
                 }
             }
-            
-            var pdfUrl = FileManager.default.temporaryDirectory
-            let fileName = DocumentFileName.pdf(for: document.name)
-            pdfUrl.append(path: fileName)
-            
-            if pdfDoc.write(to: pdfUrl){
-                await MainActor.run { [pdfUrl] in
-                    fileURL = pdfUrl
-                    //保存文件的方式，已取消
-                    //showFileMover = true
-                    isLoading = false
-                    
-                    ///使用系统分享功能分享PDF文件
-                    let vc  = UIActivityViewController(activityItems: [pdfUrl], applicationActivities: [])
+
+            guard let pdfData = pdfDoc.dataRepresentation() else {
+                await MainActor.run {
+                    exportDidFail()
+                }
+                return
+            }
+
+            do {
+                let export = try TemporaryPDFExport.create(
+                    pdfData: pdfData,
+                    documentName: documentName
+                )
+
+                await MainActor.run {
                     let win = UIApplication.shared.connectedScenes
-                                // Keep only active scenes, onscreen and visible to the user
-                                .filter { $0.activationState == .foregroundActive }
-                                // Keep only the first `UIWindowScene`
-                                .first(where: { $0 is UIWindowScene })
-                                // Get its associated windows
-                                .flatMap({ $0 as? UIWindowScene })?.windows
-                                // Finally, keep only the key window
-                                .first(where: \.isKeyWindow)
-                    win?.rootViewController?.present(vc, animated: true){}
+                        // Keep only active scenes, onscreen and visible to the user
+                        .filter { $0.activationState == .foregroundActive }
+                        // Keep only the first `UIWindowScene`
+                        .first(where: { $0 is UIWindowScene })
+                        // Get its associated windows
+                        .flatMap({ $0 as? UIWindowScene })?.windows
+                        // Finally, keep only the key window
+                        .first(where: \.isKeyWindow)
+
+                    guard let presenter = win?.rootViewController else {
+                        Task.detached(priority: .utility) {
+                            try? export.cleanup()
+                        }
+                        exportDidFail()
+                        return
+                    }
+
+                    guard let itemProvider = NSItemProvider(contentsOf: export.fileURL) else {
+                        Task.detached(priority: .utility) {
+                            try? export.cleanup()
+                        }
+                        exportDidFail()
+                        return
+                    }
+                    itemProvider.suggestedName = export.displayName
+
+                    let vc = UIActivityViewController(
+                        activityItems: [itemProvider],
+                        applicationActivities: []
+                    )
+                    vc.completionWithItemsHandler = { _, _, _, _ in
+                        // The callback covers completed and cancelled activities. If the
+                        // process terminates first, launch-time stale cleanup is the fallback.
+                        Task.detached(priority: .utility) {
+                            try? export.cleanup()
+                        }
+                    }
+
+                    isLoading = false
+                    presenter.present(vc, animated: true) {}
+                }
+            } catch {
+                await MainActor.run {
+                    exportDidFail()
                 }
             }
         }
+    }
+
+    private func exportDidFail() {
+        isLoading = false
+        $toasts.addToast(type: .failed("PDF 导出失败，请重试"))
     }
     
     private func shareSingleImage(uiImage: UIImage){

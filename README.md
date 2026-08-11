@@ -28,11 +28,11 @@ The application target does not contain an explicit remote API call, and its doc
 There are important limitations:
 
 - A locked document is protected by an in-app biometric UI gate. Its SwiftData records and externally stored page data are **not** encrypted by application code.
-- PDF exports are written to the app's temporary directory before the system share sheet opens. Cleanup and file-protection behavior still need a dedicated review.
+- PDF sharing uses a unique opaque temporary file with complete file protection, backup exclusion, share-completion cleanup, and age-limited stale cleanup. This reduces retention but is not secure deletion and cannot guarantee immediate cleanup if the process terminates before the system callback.
 
 The application target has no third-party package dependencies and no network-capable third-party code in its build graph. This supports the local-first boundary, but it does not turn the app into an encrypted vault or independently audited security product.
 
-See [SECURITY.md](SECURITY.md) for the current security boundary and reporting guidance.
+See [SECURITY.md](SECURITY.md) for reporting guidance and [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for the current assets, trust boundaries, mitigations, and known gaps.
 
 ## Architecture overview
 
@@ -44,6 +44,7 @@ See [SECURITY.md](SECURITY.md) for the current security boundary and reporting g
 | `View/ScannerView.swift` | Wraps `VNDocumentCameraViewController` for SwiftUI. |
 | `Services/Services+ImageAI.swift` | Uses Vision and NaturalLanguage to derive a suggested title from the first page. Despite the historical filename, it does not call a cloud AI service. |
 | `View/DocumentDetial.swift` | Displays pages, controls the biometric view gate, manages deletion, photo export, image sharing, and PDF sharing. |
+| `Helper/TemporaryPDFExport.swift` | Creates unique opaque protected PDF files and implements exact and age-limited temporary-export cleanup. |
 | `Helper/`, `View/SubView/`, and `View/Toast/` | Contains app-local colors, the empty-state animation, small SwiftUI helpers, and transient feedback UI. |
 | `SecureScannerTests/` | Contains simulator-safe XCTest coverage for SwiftData models and app-local pure logic. |
 | `Assets.xcassets` and string catalogs | Contains the app icon, colors, and localized strings. |
@@ -58,7 +59,7 @@ The main data flow is:
 
 ## Project status
 
-SecureScanner is an early-stage project intended for continued development and open-source collaboration. It has a working application target, a focused XCTest target, and automated signing-free simulator build and test jobs. It does not yet have a UI test target, formal threat model, independent security audit, or application-level encryption. Treat it as a reference implementation, not as a guarantee of secure storage.
+SecureScanner is an early-stage project intended for continued development and open-source collaboration. It has a working application target, a focused XCTest target, automated signing-free simulator build and test jobs, and a concise threat model. It does not yet have a UI test target, independent security audit, or application-level encryption. Treat it as a reference implementation, not as a guarantee of secure storage.
 
 ## Requirements
 
@@ -104,6 +105,7 @@ The `SecureScannerTests` XCTest target covers logic that is reliable on an iOS S
 - cascade deletion from `Document` to `DocumentPage`;
 - OCR title candidate selection by confidence, relative height, and area;
 - PDF filename construction and path-separator replacement;
+- unique temporary PDF creation, opaque storage names, collision prevention, exact cleanup, and stale cleanup;
 - aspect-fit size calculations.
 
 All test data is synthetic. Run the suite on an available iPhone Simulator; replace the device name if your Xcode installation uses a different simulator:
@@ -140,7 +142,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Privacy-sensitive changes should 
 
 ## Security
 
-Do not report an unpatched vulnerability in a public issue. Follow the private reporting guidance in [SECURITY.md](SECURITY.md). The project has not undergone a complete security audit.
+Do not report an unpatched vulnerability in a public issue. Follow the private reporting guidance in [SECURITY.md](SECURITY.md), and review the documented boundaries in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md). The project has not undergone a complete security audit.
 
 ## Roadmap
 

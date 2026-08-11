@@ -12,12 +12,12 @@ This roadmap describes intended work, not shipped features or commitments. Prior
 
 ## Privacy and security
 
-- Produce a threat model covering capture, OCR, SwiftData, external storage, previews, backups, exports, logs, and dependencies.
+- [x] Produce a threat model covering capture, OCR, SwiftData, external storage, previews, backups, exports, logs, and dependencies.
 - Audit SwiftData storage paths, file-protection classes, backup behavior, migration, and deletion guarantees.
 - Decide whether locked documents require application-level encryption backed by Keychain access control; keep the UI gate clearly distinguished from encryption.
 - Review biometric policy, fallback behavior, state transitions, and accessibility.
 - Require explicit privacy review before introducing any network-capable or third-party dependency.
-- Define and test temporary PDF creation, collision handling, retention, and cleanup.
+- [x] Define and test temporary PDF creation, collision handling, retention, and cleanup.
 - Review Apple privacy-manifest and App Store privacy requirements for the app and every dependency.
 - Add automated checks for secrets, sensitive logging, dependency changes, and permission drift.
 

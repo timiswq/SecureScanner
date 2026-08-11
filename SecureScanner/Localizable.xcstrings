@@ -53,6 +53,22 @@
         }
       }
     },
+    "PDF 导出失败，请重试" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF export failed. Please try again."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF 导出失败，请重试"
+          }
+        }
+      }
+    },
     "保存到照片" : {
       "localizations" : {
         "en" : {

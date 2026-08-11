@@ -7,7 +7,6 @@
 //
 
 import SwiftUI
-import MKCommonUI
 
 struct IntroScreen: View {
     @AppStorage("showIntroView") private var showIntroView: Bool = true

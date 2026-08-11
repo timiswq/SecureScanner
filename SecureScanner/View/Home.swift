@@ -8,8 +8,6 @@
 
 import SwiftUI
 import SwiftData
-import MKCoreTypes
-import MKCommonUI
 import VisionKit
 
 struct Home: View {
@@ -47,7 +45,7 @@ struct Home: View {
             .overlay {
                 if documents.count == 0{
                     VStack {
-                        Interactions(effect: .none, cPosition: .init(x: 0, y: 47)){ screenSize, showTouch, animates in
+                        EmptyStateInteraction(circlePosition: .init(x: 0, y: 47)) { screenSize, showTouch, animates in
                             Rectangle()
                                 .fill(.fill)
                                 .frame(width: 80, height: 120)
@@ -89,7 +87,7 @@ struct Home: View {
             } didFinish: { scan in
                 scanDocument = scan
                 Task(priority: .high) {
-                    MOLog("扫描的页数\(scan.pageCount)")
+                    print("扫描的页数\(scan.pageCount)")
                     let imageAI = ImageAI()
                     let image = scan.imageOfPage(at: 0)
                     

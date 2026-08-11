@@ -50,24 +50,7 @@ Document actual store locations and protection classes, test lifecycle behavior,
 - Security guarantees and non-guarantees are documented.
 - Any encryption proposal includes migration, recovery, key loss, and deletion behavior before implementation.
 
-## 4. Minimize and pin the package dependency graph
-
-**Problem**
-
-The app needs a small part of `MKCommonUI`, but the resolved graph includes service, data, keychain, and network-client packages, several requirements follow `main` branches, and the `timiswq/MK*` repositories currently require authenticated access. An anonymous public CI runner therefore cannot reproduce the build.
-
-**Proposed work**
-
-Identify symbols actually used by SecureScanner, remove unnecessary transitive dependencies or replace them with focused local code, publish the remaining required packages for anonymous read access, and adopt reviewed version tags where possible.
-
-**Acceptance criteria**
-
-- The before-and-after target dependency graph is recorded.
-- Unused network-capable code is removed from the app build when feasible.
-- Every remaining dependency has a documented purpose and reproducible pin.
-- A clean anonymous clone can resolve packages and complete the signing-free simulator build in public CI.
-
-## 5. Define secure temporary PDF export cleanup
+## 4. Define secure temporary PDF export cleanup
 
 **Problem**
 
@@ -84,7 +67,7 @@ Define unique naming, file protection, share completion, cancellation, failure, 
 - Success, cancellation, and failure paths have automated coverage.
 - No document name or path is logged.
 
-## 6. Complete an accessibility review
+## 5. Complete an accessibility review
 
 **Problem**
 
@@ -101,7 +84,7 @@ Audit VoiceOver labels and order, Dynamic Type, contrast, reduced motion, touch 
 - Large text does not hide required actions.
 - Findings and supported settings are documented with synthetic screenshots where useful.
 
-## 7. Complete Simplified Chinese and English localization
+## 6. Complete Simplified Chinese and English localization
 
 **Problem**
 
@@ -117,7 +100,7 @@ Inventory user-facing strings, remove stale entries, translate missing copy, rev
 - Permission and biometric wording describes current behavior without claiming encryption.
 - Automated or documented checks detect untranslated active strings.
 
-## 8. Review privacy manifests and permission drift
+## 7. Review privacy manifests and permission drift
 
 **Problem**
 

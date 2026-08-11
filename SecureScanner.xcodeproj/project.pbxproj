@@ -6,10 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		345BB3622EB4920500E00743 /* MKCommonUI in Frameworks */ = {isa = PBXBuildFile; productRef = 345BB3612EB4920500E00743 /* MKCommonUI */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
 		345BB11B2EB4910C00E00743 /* SecureScanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SecureScanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -40,7 +36,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				345BB3622EB4920500E00743 /* MKCommonUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -83,7 +78,6 @@
 			);
 			name = SecureScanner;
 			packageProductDependencies = (
-				345BB3612EB4920500E00743 /* MKCommonUI */,
 			);
 			productName = SecureScanner;
 			productReference = 345BB11B2EB4910C00E00743 /* SecureScanner.app */;
@@ -115,7 +109,6 @@
 			mainGroup = 345BB1122EB4910C00E00743;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				345BB3602EB4920500E00743 /* XCRemoteSwiftPackageReference "MKCommonUI" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 345BB11C2EB4910C00E00743 /* Products */;
@@ -372,24 +365,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		345BB3602EB4920500E00743 /* XCRemoteSwiftPackageReference "MKCommonUI" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/timiswq/MKCommonUI.git";
-			requirement = {
-				branch = main;
-				kind = branch;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		345BB3612EB4920500E00743 /* MKCommonUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 345BB3602EB4920500E00743 /* XCRemoteSwiftPackageReference "MKCommonUI" */;
-			productName = MKCommonUI;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 345BB1132EB4910C00E00743 /* Project object */;
 }

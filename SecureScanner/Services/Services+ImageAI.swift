@@ -8,14 +8,15 @@
 
 import Vision
 import SwiftUI
-import MKCoreTypes
 import NaturalLanguage
 
 actor ImageAI{
     func ocrImage(image: UIImage) async throws -> String{
         var content = ""
         guard let imageData = image.pngData() else{
-            throw MOError("图像数据为空，无法分析")
+            let message = "图像数据为空，无法分析"
+            print("马克报错:\(message)")
+            throw NSError(domain: message, code: 10000)
         }
         var recognizer = RecognizeTextRequest()
         recognizer.automaticallyDetectsLanguage = true

@@ -7,7 +7,6 @@
 //
 
 import SwiftUI
-import MKCoreTypes
 
 ///面包屑提示类型
 enum ToastType{
@@ -63,7 +62,7 @@ struct ToastVM: Identifiable{
 extension Binding<[ToastVM]>{
     
     func addToast(type: ToastType) {
-        MOLog("添加新的面包屑")
+        print("添加新的面包屑")
         withAnimation(.bouncy) {
             let toast = ToastVM(type: type){ id, type in
                 StandardToastView(toasts: self, id: id, type: type)

@@ -1,4 +1,4 @@
-name: Validate
+name: Build
 
 on:
   push:
@@ -9,22 +9,41 @@ permissions:
   contents: read
 
 jobs:
-  validate:
-    name: Project file validation
+  build:
+    name: iOS Simulator build
     runs-on: macos-26
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Validate Xcode project and metadata
+      - name: Validate project metadata
         run: |
           plutil -lint SecureScanner/Info.plist
           plutil -lint SecureScanner.xcodeproj/project.pbxproj
           jq empty SecureScanner/InfoPlist.xcstrings
           jq empty SecureScanner/Localizable.xcstrings
-          jq empty SecureScanner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Resolve Swift packages
+        run: |
+          xcodebuild \
+            -resolvePackageDependencies \
+            -project SecureScanner.xcodeproj \
+            -scheme SecureScanner
+
+      - name: Build for iOS Simulator
+        run: |
+          xcodebuild \
+            -project SecureScanner.xcodeproj \
+            -scheme SecureScanner \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
 
       - name: Reject tracked local artifacts
         run: |

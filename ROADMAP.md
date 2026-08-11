@@ -8,8 +8,7 @@ This roadmap describes intended work, not shipped features or commitments. Prior
 - Separate OCR, persistence, export, and authentication behavior behind testable boundaries.
 - Reduce view-level responsibilities without changing the core scanning flow.
 - Document model migration and error-handling policies.
-- Make the Swift package graph anonymously reproducible, then enable a full macOS 26 / Xcode 26 simulator build in public CI; maintain project-file validation until that work is complete.
-- Replace branch-based package requirements with reviewed versioned releases where practical.
+- Keep the dependency-free anonymous build and full macOS 26 / Xcode 26 simulator CI reproducible as the project evolves.
 
 ## Privacy and security
 
@@ -17,7 +16,7 @@ This roadmap describes intended work, not shipped features or commitments. Prior
 - Audit SwiftData storage paths, file-protection classes, backup behavior, migration, and deletion guarantees.
 - Decide whether locked documents require application-level encryption backed by Keychain access control; keep the UI gate clearly distinguished from encryption.
 - Review biometric policy, fallback behavior, state transitions, and accessibility.
-- Remove or isolate unnecessary transitive network-capable dependencies.
+- Require explicit privacy review before introducing any network-capable or third-party dependency.
 - Define and test temporary PDF creation, collision handling, retention, and cleanup.
 - Review Apple privacy-manifest and App Store privacy requirements for the app and every dependency.
 - Add automated checks for secrets, sensitive logging, dependency changes, and permission drift.

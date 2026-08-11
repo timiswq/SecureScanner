@@ -54,9 +54,9 @@ Image and PDF sharing is user initiated. Multi-page PDFs are written to the app'
 
 ### Network and third-party dependencies
 
-SecureScanner's application source does not invoke an external API. Its direct `MKCommonUI` dependency currently brings `MKServiceKit`, `MKCoreTypes`, `MKDataKit`, `MKAPIClientKit`, and `KeychainAccess` into the resolved graph. `MKAPIClientKit` contains network-capable code even though the app does not call it. The `timiswq/MK*` repositories also currently require authenticated access, so public CI cannot independently resolve and inspect the full graph. These constraints prevent a categorical claim that the built application cannot network and make dependency minimization and public build reproducibility security priorities.
+SecureScanner's application source does not invoke an external API. The Xcode project has no third-party Swift package dependencies, so its build graph no longer includes `MKCommonUI`, `MKServiceKit`, `MKCoreTypes`, `MKDataKit`, `MKAPIClientKit`, or `KeychainAccess`. The app therefore has no network-capable third-party dependency, and anonymous contributors and CI runners can build without private package credentials.
 
-Review `Package.resolved` in every dependency-changing pull request. Prefer versioned, minimal dependencies; inspect new code for secrets, remote endpoints, telemetry, transitive packages, and privacy manifests. Dependabot or equivalent automated review may be added later, but automation is not a substitute for human review.
+Review every dependency-changing pull request for secrets, remote endpoints, telemetry, transitive packages, and privacy manifests. If a Swift package is introduced, commit and review its `Package.resolved` pins and prefer versioned, minimal dependencies. Dependabot or equivalent automated review may be added later, but automation is not a substitute for human review.
 
 ## Secrets
 

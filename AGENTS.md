@@ -12,7 +12,7 @@ SecureScanner is an early-stage, privacy-conscious, local-first iPhone document 
 - Vision and NaturalLanguage for first-page title recognition
 - LocalAuthentication for the locked-document UI gate
 - Photos and PDFKit for user-initiated exports
-- Swift Package Manager, with `MKCommonUI` as the direct project dependency
+- No third-party Swift package dependencies; shared UI primitives are app-local
 
 The deployment target is iOS 26.0. The repository contains one iPhone application target named `SecureScanner` and currently has no test target.
 
@@ -27,11 +27,11 @@ The deployment target is iOS 26.0. The repository contains one iPhone applicatio
 - `SecureScanner/Helper/` and `SecureScanner/View/Toast/`: reusable UI helpers
 - `SecureScanner/InfoPlist.xcstrings` and `SecureScanner/Localizable.xcstrings`: permission and UI localization
 - `SecureScanner.xcodeproj/project.pbxproj`: target, permission, signing, platform, and dependency settings
-- `.github/workflows/build.yml`: project-file and repository-hygiene validation; full public CI builds are blocked by authenticated package dependencies
+- `.github/workflows/build.yml`: metadata validation, repository-hygiene checks, package resolution, and the signing-free simulator build
 
 ## Build
 
-Use Xcode 26 or later. Authenticated GitHub access to the current `timiswq/MK*` package repositories is required. Resolve packages, then run:
+Use Xcode 26 or later. No private package credentials are required. Resolve packages, then run:
 
 ```bash
 xcodebuild \

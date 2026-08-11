@@ -10,9 +10,7 @@ import SwiftUI
 import SwiftData
 import PDFKit
 import LocalAuthentication
-import MKCoreTypes
 import Photos
-import MKCommonUI
 
 struct DocumentDetial: View {
     @Environment(\.modelContext) private var modelContext
@@ -46,13 +44,13 @@ struct DocumentDetial: View {
                                 .tag(page.pageIndex)
                                 .contextMenu {
                                     Button {
-                                        MOLog("保存到相册")
+                                        print("保存到相册")
                                         saveImageToAlbum(uiImage: image)
                                     } label: {
                                         Label("保存到照片", systemImage: "rectangle.stack.badge.plus")
                                     }
                                     Button {
-                                        MOLog("分享图片")
+                                        print("分享图片")
                                         shareSingleImage(uiImage: image)
                                     } label: {
                                         Label("分享图片", systemImage: "square.and.arrow.up")
@@ -239,7 +237,7 @@ struct DocumentDetial: View {
             }
             
             var pdfUrl = FileManager.default.temporaryDirectory
-            let fileName = "\(document.name).pdf".replace("/", with: "_")
+            let fileName = "\(document.name).pdf".replacingOccurrences(of: "/", with: "_")
             pdfUrl.append(path: fileName)
             
             if pdfDoc.write(to: pdfUrl){
@@ -287,12 +285,12 @@ struct DocumentDetial: View {
             if status == .authorized {
                 UIImageWriteToSavedPhotosAlbum(uiImage, nil, nil, nil)
                 DispatchQueue.main.async {
-                    MOLog("保存到相册成功")
+                    print("保存到相册成功")
                     $toasts.addToast(type: .sucessed("已成功保存到相册"))
                 }
             } else {
                 DispatchQueue.main.async {
-                    MOLog("保存到相册失败，因为用户没有授权")
+                    print("保存到相册失败，因为用户没有授权")
                     $toasts.addToast(type: .failed("保存失败，未授权相册写入"))
                 }
             }

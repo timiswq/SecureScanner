@@ -29,9 +29,9 @@ Thank you for helping improve SecureScanner. The project handles document images
 
 ## Validation
 
-Before opening a pull request, run the signing-free simulator build documented in the README if you have access to the current authenticated `timiswq/MK*` dependencies. Run all available tests when a test target exists, and add tests for new non-UI behavior when practical. If a check cannot run, state the exact environment or tooling limitation.
+Before opening a pull request, run the package-resolution check and signing-free simulator build documented in the README. Neither command requires private package credentials. Run all available tests when a test target exists, and add tests for new non-UI behavior when practical. If a check cannot run, state the exact environment or tooling limitation.
 
-GitHub Actions validates the Xcode project file, permission metadata, string catalogs, SwiftPM lock file, and repository hygiene without injecting private package credentials. A full public CI build remains blocked until the dependency graph is anonymously reproducible.
+GitHub Actions validates the Xcode project file, permission metadata, string catalogs, and repository hygiene, then resolves packages and runs the full signing-free simulator build without injecting private credentials.
 
 For UI changes:
 

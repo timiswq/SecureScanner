@@ -29,7 +29,8 @@ There are important limitations:
 
 - A locked document is protected by an in-app biometric UI gate. Its SwiftData records and externally stored page data are **not** encrypted by application code.
 - PDF exports are written to the app's temporary directory before the system share sheet opens. Cleanup and file-protection behavior still need a dedicated review.
-- `MKCommonUI` brings several transitive packages into the build, including network-capable `MKAPIClientKit`, even though SecureScanner does not call its remote APIs. The dependency surface should be reduced before making a stronger offline-only claim.
+
+The application target has no third-party package dependencies and no network-capable third-party code in its build graph. This supports the local-first boundary, but it does not turn the app into an encrypted vault or independently audited security product.
 
 See [SECURITY.md](SECURITY.md) for the current security boundary and reporting guidance.
 
@@ -43,7 +44,7 @@ See [SECURITY.md](SECURITY.md) for the current security boundary and reporting g
 | `View/ScannerView.swift` | Wraps `VNDocumentCameraViewController` for SwiftUI. |
 | `Services/Services+ImageAI.swift` | Uses Vision and NaturalLanguage to derive a suggested title from the first page. Despite the historical filename, it does not call a cloud AI service. |
 | `View/DocumentDetial.swift` | Displays pages, controls the biometric view gate, manages deletion, photo export, image sharing, and PDF sharing. |
-| `Helper/` and `View/Toast/` | Contains small SwiftUI helpers and transient feedback UI. |
+| `Helper/`, `View/SubView/`, and `View/Toast/` | Contains app-local colors, the empty-state animation, small SwiftUI helpers, and transient feedback UI. |
 | `Assets.xcassets` and string catalogs | Contains the app icon, colors, and localized strings. |
 
 The main data flow is:
@@ -56,14 +57,13 @@ The main data flow is:
 
 ## Project status
 
-SecureScanner is an early-stage project intended for continued development and open-source collaboration. It has a working application target and automated repository validation, but it currently has no unit or UI test target, formal threat model, independent security audit, or application-level encryption. Treat it as a reference implementation, not as a guarantee of secure storage.
+SecureScanner is an early-stage project intended for continued development and open-source collaboration. It has a working application target and an automated signing-free simulator build, but it currently has no unit or UI test target, formal threat model, independent security audit, or application-level encryption. Treat it as a reference implementation, not as a guarantee of secure storage.
 
 ## Requirements
 
 - Xcode 26 or later. The project was created with Xcode 26.0.1 and is validated with Xcode 26.6.
 - iOS 26.0 or later.
 - An iPhone for the document-camera workflow. The project builds for the iOS Simulator, but scanning requires camera-capable hardware.
-- Network access and authenticated GitHub access to the current `timiswq/MK*` Swift packages while resolving dependencies.
 
 ## Getting started
 
@@ -74,13 +74,18 @@ SecureScanner is an early-stage project intended for continued development and o
    cd SecureScanner
    ```
 
-2. Confirm that your GitHub credentials can read the current `timiswq/MK*` package repositories, then open `SecureScanner.xcodeproj` in Xcode and allow Swift Package Manager to resolve dependencies.
+2. Open `SecureScanner.xcodeproj` in Xcode. The project does not require private package credentials or third-party package resolution.
 3. Select the `SecureScanner` scheme and an iPhone destination.
 4. Choose your own development team if device signing is required, then build and run.
 
-For a signing-free simulator build from the command line:
+For an explicit package-resolution check followed by a signing-free simulator build from the command line:
 
 ```bash
+xcodebuild \
+  -resolvePackageDependencies \
+  -project SecureScanner.xcodeproj \
+  -scheme SecureScanner
+
 xcodebuild \
   -project SecureScanner.xcodeproj \
   -scheme SecureScanner \
@@ -90,7 +95,7 @@ xcodebuild \
   build
 ```
 
-The current package graph cannot be resolved by an anonymous public GitHub Actions runner. CI therefore validates committed project metadata and repository hygiene, while contributors with dependency access must run the simulator build above. Making the dependency graph publicly reproducible is tracked in [ROADMAP.md](ROADMAP.md) and [docs/ISSUE_BACKLOG.md](docs/ISSUE_BACKLOG.md).
+GitHub Actions runs the same package-resolution check and simulator build without private credentials, in addition to project metadata and repository-hygiene validation.
 
 There is no test target yet. Contributions that add testable boundaries and coverage are welcome.
 
@@ -106,7 +111,7 @@ SecureScanner does not request location access.
 
 ## Dependencies
 
-The Xcode project directly declares `MKCommonUI`. Its resolved graph currently includes `MKServiceKit`, `MKCoreTypes`, `MKDataKit`, `MKAPIClientKit`, and `KeychainAccess`. The `timiswq/MK*` repositories currently require authenticated access, so an anonymous clean clone cannot reproduce the build. Several internal packages are also branch-based rather than release-based. Review `Package.resolved` and the dependency source before distributing a build.
+SecureScanner has no third-party Swift package dependencies. The application is built from source in this repository plus Apple platform frameworks, so an anonymous clean clone does not need GitHub package credentials. Because there are no package pins, the project does not commit a `Package.resolved` file.
 
 ## Contributing
 

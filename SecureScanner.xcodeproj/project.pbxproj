@@ -6,10 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		345BB3622EB4920500E00743 /* MKCommonUI in Frameworks */ = {isa = PBXBuildFile; productRef = 345BB3612EB4920500E00743 /* MKCommonUI */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
 		345BB11B2EB4910C00E00743 /* SecureScanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SecureScanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -40,7 +36,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				345BB3622EB4920500E00743 /* MKCommonUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -83,7 +78,6 @@
 			);
 			name = SecureScanner;
 			packageProductDependencies = (
-				345BB3612EB4920500E00743 /* MKCommonUI */,
 			);
 			productName = SecureScanner;
 			productReference = 345BB11B2EB4910C00E00743 /* SecureScanner.app */;
@@ -115,7 +109,6 @@
 			mainGroup = 345BB1122EB4910C00E00743;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				345BB3602EB4920500E00743 /* XCRemoteSwiftPackageReference "MKCommonUI" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 345BB11C2EB4910C00E00743 /* Products */;
@@ -183,7 +176,6 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = RFQ56XLHXJ;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -247,7 +239,6 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = RFQ56XLHXJ;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -276,7 +267,6 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20250402;
-				DEVELOPMENT_TEAM = RFQ56XLHXJ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SecureScanner/Info.plist;
@@ -284,10 +274,8 @@
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "扫描文件需要您允许使用摄像头";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "保密文件需要您允许使用FaceID";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "APP需要根据您的位置创建文件索引，方便后后期查找特定位置的文件";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "APP需要根据您的位置创建文件索引，方便后后期查找特定位置的文件";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问您相册中的文件图片，仅本地保存即使没有网络也能访问";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "查看锁定文档需要使用 Face ID 验证身份";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "将扫描页保存到照片需要您允许添加照片";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -320,7 +308,6 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20250402;
-				DEVELOPMENT_TEAM = RFQ56XLHXJ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SecureScanner/Info.plist;
@@ -328,10 +315,8 @@
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "扫描文件需要您允许使用摄像头";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "保密文件需要您允许使用FaceID";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "APP需要根据您的位置创建文件索引，方便后后期查找特定位置的文件";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "APP需要根据您的位置创建文件索引，方便后后期查找特定位置的文件";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问您相册中的文件图片，仅本地保存即使没有网络也能访问";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "查看锁定文档需要使用 Face ID 验证身份";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "将扫描页保存到照片需要您允许添加照片";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -380,24 +365,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		345BB3602EB4920500E00743 /* XCRemoteSwiftPackageReference "MKCommonUI" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/timiswq/MKCommonUI.git";
-			requirement = {
-				branch = main;
-				kind = branch;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		345BB3612EB4920500E00743 /* MKCommonUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 345BB3602EB4920500E00743 /* XCRemoteSwiftPackageReference "MKCommonUI" */;
-			productName = MKCommonUI;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 345BB1132EB4910C00E00743 /* Project object */;
 }

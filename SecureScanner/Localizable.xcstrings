@@ -73,12 +73,32 @@
         }
       }
     },
-    "开始保密文件扫描" : {
+    "使用系统文档相机自动识别边缘并校正文档画面" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the system document camera to detect edges and correct the document view."
+          }
+        }
+      }
+    },
+    "开始扫描文档" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start Document Scan"
+          }
+        }
+      }
+    },
+    "当前设备无法使用生物识别验证" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometric authentication is unavailable on this device."
           }
         }
       }
@@ -113,12 +133,62 @@
         }
       }
     },
-    "需要您在设置中允许使用本地加密，用来启用文件加密" : {
+    "文档保存在本机；可为文档开启生物识别访问门槛" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You need to enable local encryption in Settings to activate file encryption."
+            "value" : "Documents stay on this device; you can add a biometric access gate."
+          }
+        }
+      }
+    },
+    "本地无注册" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Account Required"
+          }
+        }
+      }
+    },
+    "核心扫描无需注册，扫描与文字识别都在本机完成" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Core scanning requires no account; scanning and text recognition run on this device."
+          }
+        }
+      }
+    },
+    "验证身份后查看锁定文档" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verify your identity to view the locked document."
+          }
+        }
+      }
+    },
+    "随身扫描" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan Anywhere"
+          }
+        }
+      }
+    },
+    "隐私保护" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy-conscious"
           }
         }
       }

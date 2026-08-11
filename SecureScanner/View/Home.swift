@@ -8,8 +8,6 @@
 
 import SwiftUI
 import SwiftData
-import MKCoreTypes
-import MKCommonUI
 import VisionKit
 
 struct Home: View {
@@ -47,7 +45,7 @@ struct Home: View {
             .overlay {
                 if documents.count == 0{
                     VStack {
-                        Interactions(effect: .none, cPosition: .init(x: 0, y: 47)){ screenSize, showTouch, animates in
+                        EmptyStateInteraction(circlePosition: .init(x: 0, y: 47)) { screenSize, showTouch, animates in
                             Rectangle()
                                 .fill(.fill)
                                 .frame(width: 80, height: 120)
@@ -89,13 +87,11 @@ struct Home: View {
             } didFinish: { scan in
                 scanDocument = scan
                 Task(priority: .high) {
-                    MOLog("扫描的页数\(scan.pageCount)")
+                    print("扫描的页数\(scan.pageCount)")
                     let imageAI = ImageAI()
                     let image = scan.imageOfPage(at: 0)
                     
                     let ocrTitle = try await imageAI.ocrImage(image: image)
-                    MOLog("OCR 标题：\(ocrTitle)")
-
                     if ocrTitle.count > 0{
                         documentName = ocrTitle
                     }else{
@@ -116,7 +112,6 @@ struct Home: View {
                 content: "默认自动识别首页标题",
                 image: .init(content: "folder.fill.badge.plus", tint: .blue, foreground: .white),
                 button1: .init(content: "保存", tint: .blue, foreground: .white, action: { filename in
-                    MOLog("文件名:\(filename)")
                     documentName = filename
                     askDocumentName = false
                     createDocument()

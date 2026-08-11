@@ -7,8 +7,6 @@
 //
 
 import SwiftUI
-import MKCoreTypes
-import MKCommonUI
 
 ///标准的单个面包屑提示窗口的样式
 struct StandardToastView: View {
@@ -23,10 +21,10 @@ struct StandardToastView: View {
             Button {
                 switch type {
                 case .sucessed(let keyword):
-                    MOLog("执行成功 \(keyword)")
+                    print("执行成功 \(keyword)")
                     break
                 case .failed(let keyword):
-                    MOLog("出错了： \(keyword)")
+                    print("出错了： \(keyword)")
                     break
                 }
             } label: {

@@ -10,9 +10,7 @@ import SwiftUI
 import SwiftData
 import PDFKit
 import LocalAuthentication
-import MKCoreTypes
 import Photos
-import MKCommonUI
 
 struct DocumentDetial: View {
     @Environment(\.modelContext) private var modelContext
@@ -46,13 +44,13 @@ struct DocumentDetial: View {
                                 .tag(page.pageIndex)
                                 .contextMenu {
                                     Button {
-                                        MOLog("保存到相册")
+                                        print("保存到相册")
                                         saveImageToAlbum(uiImage: image)
                                     } label: {
                                         Label("保存到照片", systemImage: "rectangle.stack.badge.plus")
                                     }
                                     Button {
-                                        MOLog("分享图片")
+                                        print("分享图片")
                                         shareSingleImage(uiImage: image)
                                     } label: {
                                         Label("分享图片", systemImage: "square.and.arrow.up")
@@ -98,7 +96,6 @@ struct DocumentDetial: View {
                     content: nil,
                     image: .init(content: "folder.fill.badge.plus", tint: .blue, foreground: .white),
                     button1: .init(content: "保存", tint: .blue, foreground: .white, action: { filename in
-                        MOLog("文件名:\(filename)")
                         document.name = documentName
                         try? modelContext.save()
                         askDocumentName = false
@@ -199,7 +196,7 @@ struct DocumentDetial: View {
                 
                 VStack(spacing: 6) {
                     if let isLockAvailable, !isLockAvailable{
-                        Text("需要您在设置中允许使用本地加密，用来启用文件加密")
+                        Text("当前设备无法使用生物识别验证")
                             .multilineTextAlignment(.center)
                             .frame(width: 300)
                     }else{
@@ -240,7 +237,7 @@ struct DocumentDetial: View {
             }
             
             var pdfUrl = FileManager.default.temporaryDirectory
-            let fileName = "\(document.name).pdf".replace("/", with: "_")
+            let fileName = "\(document.name).pdf".replacingOccurrences(of: "/", with: "_")
             pdfUrl.append(path: fileName)
             
             if pdfDoc.write(to: pdfUrl){
@@ -284,16 +281,16 @@ struct DocumentDetial: View {
     
     private func saveImageToAlbum(uiImage: UIImage) {
         // 请求相册权限
-        PHPhotoLibrary.requestAuthorization { status in
+        PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
             if status == .authorized {
                 UIImageWriteToSavedPhotosAlbum(uiImage, nil, nil, nil)
                 DispatchQueue.main.async {
-                    MOLog("保存到相册成功")
+                    print("保存到相册成功")
                     $toasts.addToast(type: .sucessed("已成功保存到相册"))
                 }
             } else {
                 DispatchQueue.main.async {
-                    MOLog("保存到相册失败，因为用户没有授权")
+                    print("保存到相册失败，因为用户没有授权")
                     $toasts.addToast(type: .failed("保存失败，未授权相册写入"))
                 }
             }
@@ -304,7 +301,10 @@ struct DocumentDetial: View {
         let context = LAContext()
         
         if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil){
-            context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: "需要您在设置中允许使用本地加密，用来启用文件加密"){ status, _ in
+            context.evaluatePolicy(
+                .deviceOwnerAuthenticationWithBiometrics,
+                localizedReason: String(localized: "验证身份后查看锁定文档")
+            ){ status, _ in
                 DispatchQueue.main.async {
                     self.isUnlocked = status
                 }

@@ -45,6 +45,7 @@ See [SECURITY.md](SECURITY.md) for the current security boundary and reporting g
 | `Services/Services+ImageAI.swift` | Uses Vision and NaturalLanguage to derive a suggested title from the first page. Despite the historical filename, it does not call a cloud AI service. |
 | `View/DocumentDetial.swift` | Displays pages, controls the biometric view gate, manages deletion, photo export, image sharing, and PDF sharing. |
 | `Helper/`, `View/SubView/`, and `View/Toast/` | Contains app-local colors, the empty-state animation, small SwiftUI helpers, and transient feedback UI. |
+| `SecureScannerTests/` | Contains simulator-safe XCTest coverage for SwiftData models and app-local pure logic. |
 | `Assets.xcassets` and string catalogs | Contains the app icon, colors, and localized strings. |
 
 The main data flow is:
@@ -57,7 +58,7 @@ The main data flow is:
 
 ## Project status
 
-SecureScanner is an early-stage project intended for continued development and open-source collaboration. It has a working application target and an automated signing-free simulator build, but it currently has no unit or UI test target, formal threat model, independent security audit, or application-level encryption. Treat it as a reference implementation, not as a guarantee of secure storage.
+SecureScanner is an early-stage project intended for continued development and open-source collaboration. It has a working application target, a focused XCTest target, and automated signing-free simulator build and test jobs. It does not yet have a UI test target, formal threat model, independent security audit, or application-level encryption. Treat it as a reference implementation, not as a guarantee of secure storage.
 
 ## Requirements
 
@@ -95,9 +96,29 @@ xcodebuild \
   build
 ```
 
-GitHub Actions runs the same package-resolution check and simulator build without private credentials, in addition to project metadata and repository-hygiene validation.
+## Tests
 
-There is no test target yet. Contributions that add testable boundaries and coverage are welcome.
+The `SecureScannerTests` XCTest target covers logic that is reliable on an iOS Simulator and does not require Camera, Photos, LocalAuthentication, or a real device:
+
+- SwiftData persistence of document metadata and synthetic page bytes;
+- cascade deletion from `Document` to `DocumentPage`;
+- OCR title candidate selection by confidence, relative height, and area;
+- PDF filename construction and path-separator replacement;
+- aspect-fit size calculations.
+
+All test data is synthetic. Run the suite on an available iPhone Simulator; replace the device name if your Xcode installation uses a different simulator:
+
+```bash
+xcodebuild \
+  -project SecureScanner.xcodeproj \
+  -scheme SecureScanner \
+  -configuration Debug \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  CODE_SIGNING_ALLOWED=NO \
+  test
+```
+
+GitHub Actions runs the package-resolution check, the signing-free generic simulator build, and the complete XCTest suite without private credentials. The workflow selects an available iPhone Simulator dynamically, then performs project metadata and repository-hygiene validation as part of the same job.
 
 ## Privacy permissions
 

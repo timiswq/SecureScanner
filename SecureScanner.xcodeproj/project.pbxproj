@@ -8,7 +8,18 @@
 
 /* Begin PBXFileReference section */
 		345BB11B2EB4910C00E00743 /* SecureScanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SecureScanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A11C10000000000000000001 /* SecureScannerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SecureScannerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXContainerItemProxy section */
+		A11C10000000000000000008 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 345BB1132EB4910C00E00743 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 345BB11A2EB4910C00E00743;
+			remoteInfo = SecureScanner;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		345BB3642EB4927800E00743 /* Exceptions for "SecureScanner" folder in "SecureScanner" target */ = {
@@ -29,10 +40,22 @@
 			path = SecureScanner;
 			sourceTree = "<group>";
 		};
+		A11C10000000000000000002 /* SecureScannerTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SecureScannerTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		345BB1182EB4910C00E00743 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A11C10000000000000000003 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -46,6 +69,7 @@
 			isa = PBXGroup;
 			children = (
 				345BB11D2EB4910C00E00743 /* SecureScanner */,
+				A11C10000000000000000002 /* SecureScannerTests */,
 				345BB11C2EB4910C00E00743 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +78,7 @@
 			isa = PBXGroup;
 			children = (
 				345BB11B2EB4910C00E00743 /* SecureScanner.app */,
+				A11C10000000000000000001 /* SecureScannerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -83,6 +108,29 @@
 			productReference = 345BB11B2EB4910C00E00743 /* SecureScanner.app */;
 			productType = "com.apple.product-type.application";
 		};
+		A11C10000000000000000006 /* SecureScannerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A11C1000000000000000000B /* Build configuration list for PBXNativeTarget "SecureScannerTests" */;
+			buildPhases = (
+				A11C10000000000000000004 /* Sources */,
+				A11C10000000000000000003 /* Frameworks */,
+				A11C10000000000000000005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A11C10000000000000000007 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A11C10000000000000000002 /* SecureScannerTests */,
+			);
+			name = SecureScannerTests;
+			packageProductDependencies = (
+			);
+			productName = SecureScannerTests;
+			productReference = A11C10000000000000000001 /* SecureScannerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -95,6 +143,10 @@
 				TargetAttributes = {
 					345BB11A2EB4910C00E00743 = {
 						CreatedOnToolsVersion = 26.0.1;
+					};
+					A11C10000000000000000006 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = 345BB11A2EB4910C00E00743;
 					};
 				};
 			};
@@ -116,12 +168,20 @@
 			projectRoot = "";
 			targets = (
 				345BB11A2EB4910C00E00743 /* SecureScanner */,
+				A11C10000000000000000006 /* SecureScannerTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		345BB1192EB4910C00E00743 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A11C10000000000000000005 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -138,7 +198,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A11C10000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A11C10000000000000000007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 345BB11A2EB4910C00E00743 /* SecureScanner */;
+			targetProxy = A11C10000000000000000008 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		345BB1242EB4910D00E00743 /* Debug */ = {
@@ -342,6 +417,54 @@
 			};
 			name = Release;
 		};
+		A11C10000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.markonce.SecureScannerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SecureScanner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SecureScanner";
+			};
+			name = Debug;
+		};
+		A11C1000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.markonce.SecureScannerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SecureScanner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SecureScanner";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -359,6 +482,15 @@
 			buildConfigurations = (
 				345BB1272EB4910D00E00743 /* Debug */,
 				345BB1282EB4910D00E00743 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A11C1000000000000000000B /* Build configuration list for PBXNativeTarget "SecureScannerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A11C10000000000000000009 /* Debug */,
+				A11C1000000000000000000A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

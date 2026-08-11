@@ -24,19 +24,19 @@ struct IntroScreen: View {
                 PointView(
                     title: "随身扫描",
                     image: "scanner",
-                    desc: "开箱即用随手扫描，AI自动对齐，A4、身份证等多种格式"
+                    desc: "使用系统文档相机自动识别边缘并校正文档画面"
                 )
                 
                 PointView(
                     title: "隐私保护",
                     image: "faceid",
-                    desc: "文件本地保存，查看、分享文件需要FaceID认证"
+                    desc: "文档保存在本机；可为文档开启生物识别访问门槛"
                 )
                 
                 PointView(
                     title: "本地无注册",
                     image: "tray.full.fill",
-                    desc: "无网络请求，无第三方插件，不需要手机号注册，终身无广"
+                    desc: "核心扫描无需注册，扫描与文字识别都在本机完成"
                 )
             }
             .padding(.horizontal, 25)
@@ -46,7 +46,7 @@ struct IntroScreen: View {
             Button {
                 showIntroView = false
             } label: {
-                Text("开始保密文件扫描")
+                Text("开始扫描文档")
                     .fontWeight(.bold)
                     .foregroundStyle(.white)
                     .hSpacing(.center)

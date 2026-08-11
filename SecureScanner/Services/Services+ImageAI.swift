@@ -27,7 +27,6 @@ actor ImageAI{
         for obs in res{
             if let top1 = obs.topCandidates(1).first {
                 let str = top1.string
-                MOLog("命中词：\(str),（\(top1.confidence)）")
                 ///计算区域面积，以面积最大的区域作为文件标题
                 let height = obs.boundingBox.height
                 let area = obs.boundingBox.width * height
@@ -54,9 +53,8 @@ actor ImageAI{
                              scheme: .nameType,
                              options: options)
         { tag, tokenRange in
-            if let tag = tag{
+            if tag != nil {
                 let txt = String(str[tokenRange])
-                print("\(txt)，是\(tag.rawValue)")
                 words.append(txt)
             }
             return true

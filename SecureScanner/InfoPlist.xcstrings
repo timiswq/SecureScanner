@@ -62,67 +62,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confidential Documents require Face ID authorization."
+            "value" : "Face ID is used to verify your identity before viewing locked documents."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "保密文件需要您允许使用FaceID"
+            "value" : "查看锁定文档需要使用 Face ID 验证身份"
           }
         }
       }
     },
-    "NSLocationAlwaysAndWhenInUseUsageDescription" : {
-      "comment" : "Privacy - Location Always and When In Use Usage Description",
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Privacy - Photo Library Additions Usage Description",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The App needs to create a file index based on your location to help you find specific files later."
+            "value" : "Allow access to add scanned pages to your photo library."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "APP需要根据您的位置创建文件索引，方便后后期查找特定位置的文件"
-          }
-        }
-      }
-    },
-    "NSLocationWhenInUseUsageDescription" : {
-      "comment" : "Privacy - Location When In Use Usage Description",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The App needs to create a file index based on your location to help you find specific files later."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "APP需要根据您的位置创建文件索引，方便后后期查找特定位置的文件"
-          }
-        }
-      }
-    },
-    "NSPhotoLibraryUsageDescription" : {
-      "comment" : "Privacy - Photo Library Usage Description",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The App needs access to the files and images in your Album, which will be stored locally for offline access."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "需要访问您相册中的文件图片，仅本地保存即使没有网络也能访问"
+            "value" : "将扫描页保存到照片需要您允许添加照片"
           }
         }
       }

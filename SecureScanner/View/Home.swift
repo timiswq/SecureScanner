@@ -94,8 +94,6 @@ struct Home: View {
                     let image = scan.imageOfPage(at: 0)
                     
                     let ocrTitle = try await imageAI.ocrImage(image: image)
-                    MOLog("OCR 标题：\(ocrTitle)")
-
                     if ocrTitle.count > 0{
                         documentName = ocrTitle
                     }else{
@@ -116,7 +114,6 @@ struct Home: View {
                 content: "默认自动识别首页标题",
                 image: .init(content: "folder.fill.badge.plus", tint: .blue, foreground: .white),
                 button1: .init(content: "保存", tint: .blue, foreground: .white, action: { filename in
-                    MOLog("文件名:\(filename)")
                     documentName = filename
                     askDocumentName = false
                     createDocument()

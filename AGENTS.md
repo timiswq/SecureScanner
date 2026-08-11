@@ -25,12 +25,14 @@ The deployment target is iOS 26.0. The repository contains one iPhone applicatio
 - `SecureScanner/View/ScannerView.swift`: VisionKit bridge
 - `SecureScanner/View/DocumentDetial.swift`: document viewer, lock UI, deletion, and exports
 - `SecureScanner/Services/Services+ImageAI.swift`: local title recognition
+- `SecureScanner/Helper/TemporaryPDFExport.swift`: unique protected PDF creation and best-effort temporary-file cleanup
 - `SecureScanner/Helper/` and `SecureScanner/View/Toast/`: reusable UI helpers
 - `SecureScanner/InfoPlist.xcstrings` and `SecureScanner/Localizable.xcstrings`: permission and UI localization
 - `SecureScannerTests/`: synthetic SwiftData model tests and simulator-safe pure-logic tests
 - `SecureScanner.xcodeproj/xcshareddata/xcschemes/SecureScanner.xcscheme`: shared build and test scheme
 - `SecureScanner.xcodeproj/project.pbxproj`: target, permission, signing, platform, and dependency settings
 - `.github/workflows/build.yml`: metadata validation, repository-hygiene checks, package resolution, signing-free simulator build, and XCTest execution
+- `docs/THREAT_MODEL.md`: repository assets, trust boundaries, threats, mitigations, and known gaps
 
 ## Build
 
@@ -50,7 +52,7 @@ Device runs require a camera-capable iPhone and the developer's own signing team
 
 ## Tests
 
-Tests must use synthetic data and remain independent of Camera, Photos, LocalAuthentication, network access, and real devices. Run the full XCTest suite on an available iPhone Simulator:
+Tests must use synthetic data and remain independent of Camera, Photos, LocalAuthentication, network access, and real devices. Temporary-export tests may create only XCTest-owned files containing synthetic byte arrays and must remove them in teardown. Run the full XCTest suite on an available iPhone Simulator:
 
 ```bash
 xcodebuild \
@@ -82,6 +84,7 @@ If that simulator name is unavailable, select another iPhone listed by `xcrun si
 - Treat camera, Photos, biometrics, storage, sharing, OCR, and dependencies as privacy-sensitive boundaries.
 - Request only permissions exercised by current code and explain each purpose accurately.
 - Do not call the current biometric overlay encryption; SwiftData page data is not encrypted by application code.
+- Treat temporary-export cleanup as best effort: use unique opaque paths, clean after share completion or cancellation, and never describe deletion as secure or guaranteed after process termination.
 - Any network or cloud AI feature must be optional, explicit, documented, and unnecessary for core scanning.
 
 ## Completion checklist

@@ -27,6 +27,11 @@ struct SecureScannerApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .task {
+                    await Task.detached(priority: .utility) {
+                        TemporaryPDFExport.cleanupStaleExportsBestEffort()
+                    }.value
+                }
         }
         .modelContainer(sharedModelContainer)
     }

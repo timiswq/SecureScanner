@@ -2,6 +2,8 @@
 
 SecureScanner handles captured document images and should be treated as privacy-sensitive software. It is an early-stage open-source project, not a production-grade secure vault, and it has not completed an independent security audit.
 
+The repository's assets, trust boundaries, attacker stories, mitigations, and known gaps are summarized in the [threat model](docs/THREAT_MODEL.md).
+
 ## Supported versions
 
 Security fixes are developed on the latest `main` branch. The repository does not currently publish a maintained release series with separate security-support windows.
@@ -50,7 +52,9 @@ Title suggestion uses Apple Vision on the first page and does not call a cloud O
 
 ### Exports and temporary files
 
-Image and PDF sharing is user initiated. Multi-page PDFs are written to the app's temporary directory before the system share sheet opens. The current implementation does not explicitly remove the temporary file after sharing; cleanup, collision handling, and file protection require further work.
+Image and PDF sharing is user initiated. Each multi-page PDF export is written atomically to its own UUID-named directory and opaque UUID filename under a helper-owned app temporary directory; the document title is kept out of the storage path. The file is created with complete file protection and marked excluded from backup. Repeated exports do not reuse or overwrite an earlier export path.
+
+The `UIActivityViewController` completion handler requests cleanup after either completion or cancellation, and the app cleans immediately if no presenter is available. Helper-owned exports older than 24 hours are also removed opportunistically at launch and before a new export. These controls reduce retention but do **not** provide secure deletion or guarantee immediate cleanup: iOS can terminate the process before the completion handler runs, cleanup can fail, and a receiving app controls any copy created through the share sheet. The OS may retain a temporary export until later app cleanup or its own temporary-directory purge.
 
 ### Network and third-party dependencies
 
